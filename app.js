@@ -3,7 +3,7 @@
    and every table is protected by Row Level Security (see supabase-setup.sql).
    Payments, admin actions, reports and account deletion run in Edge Functions. */
 
-const IMG1 = "bg-splash.jpg", IMG2 = "bg-brooklyn.jpg";
+const IMG1 = "bg-splash.jpg";
 const PGC = "page-client.jpg", PGP = "page-provider.jpg";
 const PLN = { perM: "monthly", per3: "quarterly", perY: "yearly" };
 const PRICE = { monthly: "12.99", quarterly: "29.99", yearly: "99.99" };
@@ -304,8 +304,8 @@ function start() {
   tm.forEach(clearTimeout);
   resetUI(); show("s0");
   bootReady = loadMe().catch(e => console.error(e));
-  // Start pages (2 s + 1 s), then the introduction page, then the app.
-  tm = [setTimeout(() => show("s1"), 2000), setTimeout(() => show("s21"), 3000)];
+  // Start page (2 s), then the "Welcome back" spinner (2 s), then the introduction page, then the app.
+  tm = [setTimeout(() => show("s1"), 2000), setTimeout(() => show("s21"), 4000)];
 }
 
 // ---------------------------------------------------------------- cards and lists
@@ -515,7 +515,6 @@ function renderA() {
 // ---------------------------------------------------------------- events
 $$("[data-logo]").forEach(i => { i.alt = ""; });
 $("#s0").style.backgroundImage = "url(" + IMG1 + ")";
-$("#s1").style.backgroundImage = "url(" + IMG2 + ")";
 $("#s19").style.backgroundImage = "url(" + PGC + ")";
 $("#s20").style.backgroundImage = "url(" + PGP + ")";
 const ii = $("#introimg");

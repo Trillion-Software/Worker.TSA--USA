@@ -23,14 +23,6 @@ a{color:var(--acc)}
 .ctr{justify-content:center;align-items:center;text-align:center;gap:var(--s4)}
 .sp{width:56px;height:56px;border:5px solid var(--line);border-top-color:var(--acc);border-radius:50%;animation:r 1s linear infinite}
 @keyframes r{to{transform:rotate(360deg)}}
-#s1{justify-content:flex-start;gap:0}
-#s0,#s1{background-color:#0a0a0a;background-size:cover;background-position:center;background-repeat:no-repeat}
-#s1{color:#fff}
-#s1 h2{margin-top:12vh;font-size:38px;text-shadow:0 2px 14px rgba(0,30,90,.5)}
-#s1 h2 span{display:block}
-#s1 h2 span+span{margin-top:var(--s3)}
-#s1 .slg{margin-top:var(--s3);font-size:18px;font-weight:600;text-shadow:0 2px 12px rgba(0,30,90,.5)}
-#s1 .sp{margin:auto 0 30vh;border-color:rgba(255,255,255,.35);border-top-color:#fff}
 form{display:flex;flex-direction:column;gap:var(--s2)}
 label{position:relative;display:flex;flex-direction:column;gap:var(--s1);font-size:14px;color:var(--mute)}
 input:not([type=file]),select,textarea{width:100%;box-sizing:border-box;min-height:48px;padding:0 var(--s2);border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font-size:16px}
@@ -150,3 +142,17 @@ input:disabled{opacity:.6;cursor:not-allowed}
 .btn.ld{display:flex;align-items:center;justify-content:center;gap:10px}
 .btn.ld::before{content:"";width:18px;height:18px;border:3px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:r .8s linear infinite}
 .btn.ld:disabled{background:var(--bd);color:#fff;cursor:wait}
+
+#s0{background-color:#0a0a0a;background-size:cover;background-position:center;background-repeat:no-repeat}
+#s1{background:#0a0a0a;color:#fff;gap:var(--s3)}
+#s1 .sp{margin:0;border-color:rgba(255,255,255,.28);border-top-color:#fff}
+#s1 .wb{margin:0;font-size:20px;font-weight:600;letter-spacing:.01em}
+
+/* Full-screen photo backgrounds with a readable panel on top */
+:root{--pn:rgba(255,255,255,.9)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--pn:rgba(15,15,15,.86)}}
+:root[data-theme="dark"]{--pn:rgba(15,15,15,.86)}
+#s5,#s18,#s6{background:#0b1f4d url(bg-services.jpg) center/cover no-repeat}
+#s11{background:#2a2f38 url(bg-about.jpg) center/cover no-repeat}
+#s12{background:#2b3a42 url(bg-settings.jpg) center/cover no-repeat}
+#s5 .sheet,#s18 .sheet,#s6 .sheet,#s11 .sheet,#s12 .sheet{background:var(--pn);padding:var(--s3);border-radius:16px;box-shadow:0 16px 44px rgba(0,0,0,.30),0 2px 6px rgba(0,0,0,.18)}
