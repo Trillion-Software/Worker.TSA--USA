@@ -157,3 +157,22 @@ input:disabled{opacity:.6;cursor:not-allowed}
 #s11{background:#2a2f38 url(bg-about.jpg) center/cover no-repeat}
 #s12{background:#2b3a42 url(bg-settings.jpg) center/cover no-repeat}
 #s5 .sheet,#s18 .sheet,#s6 .sheet,#s11 .sheet,#s12 .sheet{background:var(--pn);padding:var(--s3);border-radius:16px;box-shadow:0 16px 44px rgba(0,0,0,.30),0 2px 6px rgba(0,0,0,.18)}
+
+/* Domains screen: only the header sits on a panel; the tiles float directly on the photo and still scroll. */
+#s18 .sheet{background:none;box-shadow:none;padding:0;border-radius:0;gap:var(--s2)}
+#s18 .hd{background:var(--pn);padding:var(--s3);border-radius:16px;display:flex;flex-direction:column;gap:var(--s2);box-shadow:0 16px 44px rgba(0,0,0,.30),0 2px 6px rgba(0,0,0,.18)}
+#s18 .hd h2,#s18 .hd p{margin:0}
+#s18 .tiles{padding:0 0 var(--s2)}
+#s18 .tile{background:var(--pn);border-color:transparent;box-shadow:0 6px 18px rgba(0,0,0,.28),0 1px 3px rgba(0,0,0,.2)}
+#s18 .tile:hover{background:var(--pn);filter:brightness(1.06)}
+#s18 .tt{font-size:15px;font-weight:700}
+#s18{--tl:rgba(255,255,255,.72)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) #s18{--tl:rgba(10,12,16,.5)}}
+:root[data-theme="dark"] #s18{--tl:rgba(10,12,16,.5)}
+#s18 .tile,#s18 .tile:hover{background:var(--tl)}
+#s18 .tt{text-shadow:0 1px 3px rgba(0,0,0,.45)}
+@media(prefers-color-scheme:light){:root:not([data-theme="dark"]) #s18 .tt{text-shadow:none}}
+:root[data-theme="light"] #s18 .tt{text-shadow:none}
+/* Tiles use the same reinforced panel as the header (not translucent). */
+#s18 .tile,#s18 .tile:hover{background:var(--pn);filter:none}
+#s18 .tt{text-shadow:none}
